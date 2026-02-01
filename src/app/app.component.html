@@ -1,0 +1,81 @@
+<div class="Dumplings">
+
+<div class="title">
+  <div>
+    <img class="logo" src="logo.png" alt="">
+  </div>
+  <div class="ig">
+    <a href="mailto:abcde930116@gmail.com" target="_blank" style="font-size: 23px; color: white;"><span>📧</span> abcde930116&#64;gmail.com</a><br>
+    <a href="https://www.instagram.com/pan2025.9.10" target="_blank" style="font-size: 23px; color: white;"><span>📸</span> pan2025.9.10</a>
+    <p style="margin: 0%; font-size: 18px;"><span>📍</span> 高雄市自取/訂很多可以外送</p>
+  </div>
+</div>
+
+
+<div class="product">
+  <div>
+    <img class="type" src="韭菜.jpg" alt="冷凍水餃">
+  </div>
+  <div class="introduce">
+    <p>記憶中那股濃郁的香氣，是餐桌上最溫暖的風景。選用在地溫體豬後腿肉，不需沾醬就能感受食材最原始的甘美</p>
+  </div>
+
+  <div class="cart" (click)="addToCart(dumpling0)">
+    <button class="add-btn">加入購物車</button>
+  </div>
+
+</div>
+
+<div class="product2">
+  <div>
+    <img class="type" src="高麗菜.png" alt="冷凍水餃">
+  </div>
+  <div class="introduce">
+    <p>越簡單越不凡。我們選用高山清脆高麗菜，保留了蔬菜天然的爽脆度與清甜水分。沒有過多的調味，只有食材本身的鮮美。</p>
+  </div>
+
+  <div class="cart" (click)="addToCart(dumpling1)">
+    <button class="add-btn">加入購物車</button>
+  </div>
+</div>
+
+<div class="product2">
+  <div>
+    <img class="type" src="玉米.jpg" alt="冷凍水餃">
+  </div>
+  <div class="introduce">
+    <p>選用牛頭牌的特甜玉米粒，與鮮嫩多汁的豬肉完美融合。玉米的自然甘甜與肉汁交織，是家中小朋友點名率最高的第一名！</p>
+  </div>
+
+  <div class="cart" (click)="addToCart(dumpling2)">
+    <button class="add-btn">加入購物車</button>
+  </div>
+</div>
+
+<div class="product2">
+  <div>
+    <img class="type" src="logo.png" alt="冷凍水餃">
+  </div>
+  <div class="introduce">
+    <p>3種口味自由混搭！IG留言給我們就可以嘍～～～（一包都是50顆）</p>
+  </div>
+
+  <div class="cart" (click)="addToCart(dumpling3)">
+    <button class="add-btn">加入購物車</button>
+  </div>
+
+</div>
+
+<div class="cartList">
+  <div style="font-size: 0.8rem; color: #888;">訂購日期：{{ today | date:'yyyy/MM/dd HH:mm' }}</div>
+  <h2>潘の餃子 - 訂單確認（麻煩先幫我截圖訂單確認的部分🥹）</h2>
+  <div *ngFor="let item of items; let i = index" class="cart-item">
+    <span>{{ item.name }}</span> - <span>${{ item.price }}</span>
+    <button (click)="remove(i)" class="remove-btn">移除</button>
+  </div>
+  <hr>
+  <p>總金額：${{ cartService.getTotalPrice() }}</p>
+  <button (click)="checkout()">前往結帳 (Instagram訂購)</button>
+</div>
+
+<router-outlet />
